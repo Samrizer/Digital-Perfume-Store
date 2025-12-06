@@ -1,0 +1,509 @@
+/* =======================================
+   Base Shop Section (Header Clearance)
+   ======================================= */
+#shop {
+    /* Use a softer background for better contrast with product cards */
+    background: #fdfdfd; 
+    
+    /* Ensure App.css variables are accessible, using a sensible fallback of 80px */
+    --local-header-height: var(--header-height, 80px); 
+    --mobile-header-height: var(--mobile-header-height, 60px);
+
+    /* --- Desktop Header Clearance --- */
+    /* PUSH content down by fixed header height + extra padding */
+    padding-top: calc(var(--local-header-height) + 50px); 
+    padding-bottom: 80px; 
+    
+    text-align: center;
+    min-height: 80vh; 
+    max-width: 1300px; /* Wider area for desktop grids */
+    margin: 0 auto; /* Center the entire shop area */
+}
+
+/* Shop Header Styles */
+.shop-header {
+    margin-bottom: 50px;
+    padding: 0 20px;
+}
+
+#shop h1 {
+    font-size: 3rem;
+    color: #333; /* Darker, more luxurious text */
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+#shop p {
+    font-size: 1.2rem;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* =======================================
+   Product Grid (Desktop/Laptop)
+   ======================================= */
+.product-grid-shop {
+    /* Default: 4 columns for large screens */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding: 0 40px; /* Padding for the grid edges on wide screens */
+}
+
+/* --- Product Card Styles --- */
+.product-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    /* Soft, elegant shadow */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.product-image-container {
+    height: 300px; /* Fixed height for image area */
+    width: 100%;
+    background-color: #f8f8f8;
+    overflow: hidden;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the container */
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05); /* Subtle zoom on hover */
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-category {
+    font-size: 0.8rem;
+    color: #a0a0a0;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.product-name-shop {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e1e1e;
+    margin-bottom: 5px;
+}
+
+.product-description-shop {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 15px;
+    /* Limit description height for uniformity */
+    height: auto; 
+    overflow: hidden;
+}
+
+.product-price-shop {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #5d3f44; /* A sophisticated accent color */
+    margin-bottom: 15px;
+}
+
+.btn-shop {
+    /* Full width button */
+    width: 100%; 
+    background-color: #5d3f44;
+    color: #fff;
+    border: none;
+    padding: 12px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-shop:hover {
+    background-color: #7a5a5f;
+}
+
+
+/* =======================================
+   MEDIA QUERIES FOR SHOP SECTION
+   ======================================= */
+
+/* 1. Tablet/Small Desktop (Max width: 1200px) */
+@media (max-width: 1200px) {
+    .product-grid-shop {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns on tablet/mid-screens */
+        gap: 25px;
+        padding: 0 30px;
+    }
+}
+
+/* 2. Tablet Portrait / Large Mobile (Max width: 768px) */
+@media (max-width: 768px) {
+    #shop {
+        /* Mobile Header Clearance */
+        padding-top: calc(var(--mobile-header-height) + 30px); 
+    }
+    
+    .shop-header h1 {
+        font-size: 2.5rem;
+    }
+
+    .product-grid-shop {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile */
+        gap: 20px;
+        padding: 0 20px;
+    }
+
+    .product-image-container {
+        height: 250px;
+    }
+    
+    .product-description-shop {
+        /* Allow text to flow fully on mobile, adjusting min-height if necessary */
+        height: auto; 
+        min-height: 4.2em; /* Added minimum height for better uniformity */
+    }
+}
+
+/* 3. Small Mobile Breakpoint (Max width: 480px) */
+@media (max-width: 480px) {
+    .product-grid-shop {
+        grid-template-columns: 1fr; /* Single column on small mobile */
+        padding: 0 15px;
+    }
+    
+    .product-image-container {
+        height: 350px; /* Increase height for single-column focus */
+    }
+    
+    #shop h1 {
+        font-size: 2rem;
+    }
+    
+    #shop p {
+        font-size: 1rem;
+    }
+} 
+
+
+/* =================================================================================
+   ABOUT SECTION STYLES
+   ================================================================================= */
+/* NOTE: The 'content-main-area' wrapper in About.jsx handles the fixed header clearance */
+
+#about {
+    padding: 80px 0; /* Add vertical padding */
+    background: #fff;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.about-hero {
+    text-align: center;
+    margin-bottom: 80px;
+    padding: 0 20px;
+}
+
+#about h1 {
+    font-size: 3.5rem;
+    color: #1e1e1e;
+    margin-bottom: 15px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.about-hero p {
+    font-size: 1.3rem;
+    color: #666;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* --- Feature Blocks (Two-Column Layout) --- */
+.about-feature-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 100px;
+    padding: 0 40px; /* Side padding for desktop */
+}
+
+/* Desktop only: Reverse image and text for alternating look */
+.about-feature-block.reversed {
+    flex-direction: row-reverse;
+}
+
+.about-image-container {
+    flex: 1; /* Takes up one part of the space */
+    padding: 20px; /* Spacing from the edges of the image */
+    max-width: 50%; /* Image container maximum width */
+}
+
+.about-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.5s ease;
+}
+
+.about-image-container:hover .about-image {
+    transform: scale(1.02);
+}
+
+.about-text-content {
+    flex: 1;
+    max-width: 50%;
+    padding: 0 40px; /* Spacing between image and text */
+}
+
+.about-text-content h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.about-text-content p {
+    font-size: 1.1rem;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.btn-about {
+    background-color: #5d3f44;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-about:hover {
+    background-color: #7a5a5f;
+    transform: translateY(-1px);
+}
+
+/* --- Team Section --- */
+.about-team-section {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #f8f8f8;
+    margin-top: 50px;
+}
+
+.about-team-section h2 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #1e1e1e;
+}
+
+.team-intro {
+    font-size: 1.2rem;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+}
+
+.team-photos {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.team-member img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 5px solid #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.team-name {
+    font-weight: bold;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.team-role {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+/* =======================================
+   MEDIA QUERIES FOR ABOUT SECTION
+   ======================================= */
+
+/* Tablet and Mobile Breakpoint (Max width: 992px) */
+@media (max-width: 992px) {
+    #about h1 {
+        font-size: 3rem;
+    }
+    
+    .about-hero {
+        margin-bottom: 60px;
+    }
+
+    /* Collapse two-column layout to single column for all feature blocks */
+    .about-feature-block,
+    .about-feature-block.reversed {
+        flex-direction: column;
+        padding: 0 20px;
+        margin-bottom: 60px;
+    }
+    
+    /* Ensure image and text take full width on mobile/tablet */
+    .about-image-container,
+    .about-text-content {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .about-image-container {
+        margin-bottom: 30px;
+    }
+
+    .about-text-content {
+        text-align: center; /* Center text content when stacked */
+    }
+    
+    .about-text-content h2 {
+        font-size: 2rem;
+    }
+    
+    .about-text-content p {
+        font-size: 1rem;
+    }
+    
+    .btn-about {
+        width: 80%; /* Make button wider on mobile */
+        margin: 0 auto;
+        display: block;
+    }
+    
+    /* Mobile Animation Adjustment: Override side-slide to use slide-up */
+    .about-feature-block.animate-in .about-text-content {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.8s ease-out 0.2s, transform 0.8s ease-out 0.2s;
+    }
+}
+
+/* Small Mobile Breakpoint (Max width: 576px) */
+@media (max-width: 576px) {
+    #about h1 {
+        font-size: 2rem;
+    }
+    
+    .about-hero p {
+        font-size: 1rem;
+    }
+
+    /* Stack team photos vertically on small screens */
+    .team-photos {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .team-member img {
+        width: 120px;
+        height: 120px;
+    }
+
+    /* Adjust padding for very small screens */
+    .about-team-section {
+        padding: 60px 15px;
+    }
+}
+
+
+/* =================================================================================
+   ANIMATION UTILITY STYLES (For Scroll-Reveal Effects)
+   ================================================================================= */
+
+/* --- Initial Hidden State (Applies to all elements that should animate) --- */
+.fade-slide-up, 
+.fade-in-from-left, 
+.fade-in-from-right {
+    opacity: 0;
+    transform: translateY(20px); /* Initial small downward offset */
+    /* Standardized transition for smooth animation */
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* --- Visibility Class (Triggered by React's useInView hook) --- */
+.animate-in .fade-slide-up {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Specific Shop Product Card Animation --- */
+/* The product-card needs to be animated directly, using the same utility classes */
+.product-card.fade-slide-up {
+    /* Ensures the card is hidden initially */
+    opacity: 0;
+    transform: translateY(20px);
+    /* We include the transition here, the delay is applied via inline style in Shop.jsx */
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out; 
+}
+
+.product-card.animate-in {
+    /* Trigger the animation using the custom transitionDelay set inline in JSX */
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* --- Specific Fade-In Animations for About Feature Block Text --- */
+
+/* Initial state for text content in feature blocks: Hidden and positioned off-center */
+.about-text-content.fade-in-from-left {
+    transform: translateX(-40px);
+}
+.about-text-content.fade-in-from-right {
+    transform: translateX(40px);
+}
+
+/* Final state: Animate in when parent has 'animate-in' class */
+.animate-in .about-text-content.fade-in-from-left,
+.animate-in .about-text-content.fade-in-from-right {
+    opacity: 1;
+    transform: translateX(0);
+    /* Adding a delay (0.2s) so the image animates first */
+    transition: opacity 1s ease-out 0.2s, transform 1s ease-out 0.2s; 
+}
+
+/* --- Team Member Animation Enhancement --- */
+/* The team members use 'fade-slide-up' and rely on inline style transition-delay 
+   (as set in About.jsx) for the staggered effect. */
+.about-team-section.animate-in .team-member {
+    /* Ensures the child elements start their transition when the parent is visible */
+    opacity: 1;
+    transform: translateY(0);
+}
