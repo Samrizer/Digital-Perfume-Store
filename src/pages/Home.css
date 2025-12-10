@@ -444,13 +444,245 @@
 
 
 /* =================================================================================
+   EDITORIAL PAGE STYLES (MERGED FROM EditorialPage.css)
+   ================================================================================= */
+
+/* Global Variables for Editorial Section */
+:root {
+    --editorial-bg: #fdfdfd;
+    --text-color: #333;
+    --accent-color: #5d3f44; /* Matches your promo box color */
+}
+
+/* Base Page Container */
+.editorial-page {
+    /* Use local header height variable if defined, otherwise use a fallback */
+    padding-top: var(--local-header-height, 80px); 
+    background-color: var(--editorial-bg);
+    min-height: 100vh;
+}
+
+/* ------------------------------------------------
+// 1. Editorial Hero Section
+// ------------------------------------------------ */
+.editorial-hero {
+    text-align: center;
+    padding: 100px 40px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.editorial-hero h1 {
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.hero-subtext {
+    font-size: clamp(1rem, 0.5rem + 1vw, 1.5rem);
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.hero-media {
+    width: 100%;
+    height: 650px;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* ------------------------------------------------
+// 2 & 3. Story Grid Sections
+// ------------------------------------------------ */
+.editorial-story-grid {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 0 40px;
+}
+
+/* Flexbox utility for alternating layout */
+.editorial-story-grid.reverse {
+    flex-direction: row-reverse;
+}
+
+.story-content {
+    flex: 1;
+    max-width: 500px;
+}
+
+.story-content h2 {
+    font-size: clamp(1.8rem, 1rem + 2vw, 3rem);
+    margin-bottom: 20px;
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.story-lead {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.story-body {
+    color: #555;
+    line-height: 1.6;
+}
+
+.btn-read-more {
+    display: inline-block;
+    margin-top: 25px;
+    font-weight: bold;
+    color: var(--text-color);
+    border-bottom: 2px solid var(--text-color);
+    padding-bottom: 5px;
+    transition: all 0.3s;
+}
+
+.btn-read-more:hover {
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+}
+
+.story-media {
+    flex: 1;
+    width: 100%;
+    min-height: 500px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.media-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 8px 15px;
+    font-style: italic;
+    font-size: 0.9rem;
+    border-radius: 4px;
+}
+
+/* ------------------------------------------------
+// 4. Feature Banner Section
+// ------------------------------------------------ */
+.feature-banner {
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/images/banner-feature-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 100px 0;
+}
+
+.banner-overlay {
+    color: #fff;
+    padding: 20px;
+}
+
+.banner-overlay h3 {
+    font-size: clamp(2rem, 1.5rem + 1.5vw, 3.5rem);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.btn-feature {
+    background-color: #fff;
+    color: var(--accent-color);
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s;
+    border-radius: 4px;
+}
+
+.btn-feature:hover {
+    background-color: var(--accent-color);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+
+/* ------------------------------------------------
+// V. Responsiveness (Mobile & Tablet)
+// ------------------------------------------------ */
+@media (max-width: 1024px) {
+    .editorial-hero {
+        padding: 60px 20px 40px;
+    }
+
+    .hero-media {
+        height: 450px;
+    }
+
+    .editorial-story-grid,
+    .editorial-story-grid.reverse {
+        flex-direction: column; /* Stack columns on tablet */
+        gap: 40px;
+        margin: 80px auto;
+        padding: 0 20px;
+    }
+
+    .story-content {
+        max-width: 100%;
+        text-align: center;
+    }
+    
+    .story-content h2 {
+        text-align: center;
+    }
+
+    .story-media {
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-media {
+        height: 300px;
+    }
+
+    .story-media {
+        min-height: 300px;
+    }
+
+    .feature-banner {
+        height: 300px;
+        margin: 60px 0;
+    }
+
+    .banner-overlay h3 {
+        font-size: 2rem;
+    }
+}
+
+
+/* =================================================================================
    ANIMATION UTILITY STYLES (For Scroll-Reveal Effects)
    ================================================================================= */
 
 /* --- Initial Hidden State (Applies to all elements that should animate) --- */
 .fade-slide-up, 
 .fade-in-from-left, 
-.fade-in-from-right {
+.fade-in-from-right,
+/* Added Editorial Animations to the base hidden state */
+.animate-on-scroll { 
     opacity: 0;
     transform: translateY(20px); /* Initial small downward offset */
     /* Standardized transition for smooth animation */
@@ -506,4 +738,32 @@
     /* Ensures the child elements start their transition when the parent is visible */
     opacity: 1;
     transform: translateY(0);
+}
+
+/* --- Editorial Animation Placeholders (Final Merged Adjustments) --- */
+/* Visibility (Triggered by a parent container or observer adding 'is-visible' class) */
+.is-visible .animate-on-scroll {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Specific direction variations */
+.is-visible .slide-left {
+    transform: translateX(0);
+}
+.slide-left {
+    transform: translateX(-50px);
+}
+
+.is-visible .slide-right {
+    transform: translateX(0);
+}
+.slide-right {
+    transform: translateX(50px);
+}
+
+/* This is the key CSS in your Home.css that makes it work */
+.is-visible .animate-on-scroll {
+    opacity: 1;
+    transform: translateY(0); /* or translateX(0) for slide-left/right */
 }
