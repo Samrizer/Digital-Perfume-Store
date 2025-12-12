@@ -1,0 +1,91 @@
+/* =======================================
+   HeroSection Auth Buttons - Mobile Responsive
+   ======================================= */
+
+/* Auth button group container */
+.auth-button-group {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Outline button variant */
+.btn.btn-outline {
+    background: transparent !important;
+    border: 2px solid #d4a574 !important;
+    color: #d4a574 !important;
+}
+
+.btn.btn-outline:hover {
+    background-color: #d4a574 !important;
+    color: #fff !important;
+}
+
+/* Filled button variant */
+.btn.btn-filled {
+    background-color: #d4a574 !important;
+    color: #fff !important;
+}
+
+.btn.btn-filled:hover {
+    background-color: #c49464 !important;
+}
+
+/* Desktop: Horizontal layout (default) */
+.auth-button-group .btn {
+    min-width: 120px;
+    padding: 10px 30px;
+}
+
+/* Tablet: Reduce gap and button padding */
+@media (max-width: 1024px) {
+    .auth-button-group {
+        gap: 10px;
+    }
+
+    .auth-button-group .btn {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+        min-width: 100px;
+    }
+}
+
+/* Mobile: Stack buttons vertically */
+@media (max-width: 768px) {
+    .auth-button-group {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .auth-button-group .btn {
+        width: 100%;
+        padding: 10px 16px;
+        font-size: 0.85rem;
+        min-width: unset;
+    }
+}
+
+/* Small mobile: Further optimize for tight spaces */
+@media (max-width: 576px) {
+    .auth-button-group {
+        margin-top: 12px;
+    }
+
+    .auth-button-group .btn {
+        padding: 9px 14px;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 420px) {
+    .auth-button-group .btn {
+        padding: 8px 12px;
+        font-size: 0.75rem;
+    }
+}
+

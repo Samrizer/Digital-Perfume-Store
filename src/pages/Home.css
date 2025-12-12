@@ -767,3 +767,267 @@
     opacity: 1;
     transform: translateY(0); /* or translateX(0) for slide-left/right */
 }
+
+/* =======================================
+   Login Page Styles (appended)
+   ======================================= */
+
+/* --- 1. CSS Variables for Consistency and Easy Theming --- */
+:root {
+    /* Colors */
+    --color-primary: #d4a574; /* Your original button color (light brown/tan) */
+    --color-primary-dark: #c09467; /* Slightly darker for hover */
+    --color-text-dark: #2a2a2a;
+    --color-text-muted: #666;
+    --color-background-light: #ffffff;
+    --color-border: #e6d8c8;
+    --color-card-border: #efe6dd;
+    --color-error: #b00020;
+    --color-success-bg: #eef8ef;
+    --color-success-text: #256029;
+
+    /* Spacing */
+    --space-sm: 8px;
+    --space-md: 14px;
+    --space-lg: 20px;
+    --space-xl: 32px;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+
+    /* Shadow */
+    --shadow-base: 0 8px 32px rgba(0,0,0,0.08);
+    --shadow-input-focus: 0 6px 18px rgba(212,165,116,0.12);
+}
+
+/* --- 2. Container and Card Enhancements --- */
+.login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Use padding-top/bottom to ensure it's still visible if card is short */
+    min-height: 100vh; /* Ensure it takes full viewport height for perfect centering */
+    padding: 80px var(--space-lg); /* Use variable for horizontal padding */
+    max-width: 1000px;
+    margin: 0 auto;
+    /* Optional: Subtle background color to differentiate container from card */
+    background-color: #f7f7f7; 
+}
+
+.login-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--color-background-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-base);
+    border: 1px solid var(--color-card-border);
+    /* Add perspective and subtle tilt on hover for engagement */
+    transition: transform 0.3s ease-out;
+}
+
+/* Optional: Slight hover effect on the card */
+.login-card:hover {
+    transform: translateY(-4px) perspective(1000px) rotateX(0.5deg);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+}
+
+.login-card h2 {
+    margin: 0 0 var(--space-sm) 0;
+    font-size: 1.8rem; /* Slightly larger heading */
+    color: var(--color-text-dark);
+    font-weight: 700;
+}
+
+.login-card .muted {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg); /* Use variable spacing */
+}
+
+/* --- 3. Form Element Enhancements --- */
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.form-row label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+}
+
+.form-row input[type="email"],
+.form-row input[type="password"],
+.form-row input[type="text"] {
+    padding: 12px var(--space-md);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-background-light);
+    font-size: 1rem; /* Slightly larger font for better readability */
+    outline: none;
+    /* Ensure input text is visible regardless of global color-scheme */
+    color: var(--color-text-dark);
+    caret-color: var(--color-text-dark);
+    -webkit-text-fill-color: var(--color-text-dark);
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    width: 100%; /* Ensure full width compliance */
+    box-sizing: border-box; /* Crucial for padding/border not to increase overall width */
+}
+
+.form-row input:focus {
+    border-color: var(--color-primary); /* Highlight border on focus */
+    box-shadow: var(--shadow-input-focus);
+    transform: translateY(-2px);
+    /* Re-assert visible text color when focused */
+    color: var(--color-text-dark);
+    caret-color: var(--color-text-dark);
+    -webkit-text-fill-color: var(--color-text-dark);
+}
+
+/* Clearer error state for inputs */
+.form-row input.is-error {
+    border-color: var(--color-error);
+}
+
+/* Password wrapper utility class */
+.password-wrap {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+}
+
+.password-wrap .show-btn {
+    border: none;
+    background: transparent;
+    color: var(--color-primary);
+    cursor: pointer;
+    font-weight: 700;
+    padding: var(--space-sm) 10px;
+    border-radius: var(--radius-sm);
+    /* Add hover effect */
+    transition: background-color 0.2s ease;
+}
+
+.password-wrap .show-btn:hover {
+    background-color: rgba(212,165,116,0.1);
+}
+
+.form-row-inline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-lg);
+}
+
+.checkbox {
+    display: inline-flex;
+    gap: var(--space-sm);
+    align-items: center;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    cursor: pointer; /* Indicate it's clickable */
+}
+
+.checkbox input[type="checkbox"] {
+    /* Style the checkbox (browser default is often ugly) */
+    appearance: none; /* Remove default browser styling */
+    min-width: 16px;
+    height: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    transition: background-color 0.2s, border-color 0.2s;
+    position: relative;
+    cursor: pointer;
+}
+
+.checkbox input[type="checkbox"]:checked {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.checkbox input[type="checkbox"]:checked::before {
+    content: '✓'; /* Simple checkmark */
+    display: block;
+    position: absolute;
+    top: -2px;
+    left: 2px;
+    color: var(--color-background-light);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.forgot {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.forgot:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline; /* Clear hover feedback */
+}
+
+.form-actions {
+    margin-top: var(--space-sm);
+}
+
+/* --- 4. Button Enhancements (Hover & Disabled) --- */
+.btn-primary {
+    width: 100%;
+    padding: 14px 16px; /* Slightly more vertical padding */
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-dark); /* Use darker color for hover */
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(212,165,116,0.3);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6; /* Lower opacity */
+    cursor: not-allowed;
+    transform: none; /* Remove any transform on disabled */
+    box-shadow: none;
+}
+
+/* --- 5. Message and Error Styling --- */
+.field-error {
+    color: var(--color-error);
+    font-size: 0.9rem;
+    margin-top: 4px; /* Reduced margin to be closer to the field */
+    font-weight: 500;
+}
+
+.success-message {
+    margin-top: var(--space-md);
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    border-left: 4px solid var(--color-success-text); /* Visual cue */
+}
+
+/* --- 6. Media Query Refinement --- */
+@media (max-width: 768px) {
+    .login-container { 
+        padding: 40px var(--space-md); 
+        min-height: auto; /* Allow scrolling on smaller screens if content is long */
+    }
+    .login-card { 
+        padding: 22px; 
+    }
+}

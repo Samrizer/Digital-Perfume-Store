@@ -1,6 +1,10 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import { Link } from 'react-router-dom';
+import { AuthContext } from '../context/AuthContext';
+import '../styles/HeroAuthButtons.css';
 
 const HeroSection = () => {
+    const { user, logout } = useContext(AuthContext);
     return (
         <section className="hero-section">
             {/* Image Grid */}
@@ -20,6 +24,19 @@ const HeroSection = () => {
                     Discover our new collection of premium clothing, tailored for the discerning individual.
                 </p>
                 <a href="#" className="btn">Shop The Collection</a>
+
+                {!user ? (
+                    <div className="auth-button-group">
+                        <Link to="/login" className="btn btn-outline">Log in</Link>
+                        <Link to="/signup" className="btn btn-filled">Sign up</Link>
+                    </div>
+                ) : (
+                    <div className="auth-button-group">
+                        <button className="btn btn-filled" onClick={() => logout()}>
+                            {user.name} • Logged in
+                        </button>
+                    </div>
+                )}
                 <div className="promo-products">
                     <div className="product-preview"></div>
                     <div className="product-preview"></div>
